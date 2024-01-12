@@ -27,19 +27,6 @@ android {
         )
     }
 
-    splits {
-        abi {
-            isEnable = true
-            reset()
-            if (isRelease) {
-                include(*supportedAbis)
-                isUniversalApk = true
-            } else {
-                include("x86_64", "arm64-v8a")
-            }
-        }
-    }
-
     val signConfig = signingConfigs.create("release") {
         storeFile = File(projectDir.path + "/keystore/androidkey.jks")
         storePassword = "000000"
